@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Wang</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" type="image/ico" href="favicon.ico">
+  <link href="style.css" rel="stylesheet" type="text/css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --bg-surface: #16161a;
+      --bg-raised: #1e1e24;
+      --text-primary: #e8e8ec;
+      --text-secondary: #8c8c99;
+      --text-muted: #55555f;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.14);
+      --accent: #5b6af0;
+      --accent-dim: rgba(91,106,240,0.12);
+      --accent-text: #8b97f5;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 56px;
+      background: rgba(13,13,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 6rem 2.5rem 5rem;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-text);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    /* ── HERO SOCIAL LINKS ── */
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .hero-link:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--bg-raised);
+    }
+
+    .hero-link svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s, background 0.15s;
+      border: none;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover { opacity: 0.88; }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 4.5rem 2.5rem;
+      border-top: 1px solid var(--border);
+      max-width: 860px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .about-card-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .about-card-value {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .skill-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .skill-badge {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--accent-text);
+      background: var(--accent-dim);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1.5rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 3px;
+    }
+
+    .exp-role {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .exp-org {
+      font-size: 12px;
+      color: var(--accent-text);
+      margin-top: 2px;
+    }
+
+    .exp-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.7;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s;
+      text-decoration: none;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .project-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-url {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-text);
+      margin-top: 4px;
+    }
+
+    /* ── ROBOTICS ── */
+    .robotics-inner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .robotics-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--bg-raised);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 22px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--accent-text);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .robotics-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-raised);
+    }
+
+    .contact-card svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .contact-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 2.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .hero { padding-top: 3.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .robotics-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Lucas Wang</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#robotics">Robotics</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">// software developer · orange county, ca</p>
+    <h1 class="hero-name">Hi, I'm Lucas Wang.</h1>
+    <p class="hero-sub">A coding student and hobbyist specializing in JavaScript — from static sites to full-stack backends. I build open-source tools, games, and services for the web.</p>
+
+    <!-- Social links under the name -->
+    <div class="hero-links">
+      <a href="https://github.com/hermanboxcar5" target="_blank" class="hero-link">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a href="https://replit.com/@hermanboxcar5" target="_blank" class="hero-link">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.5C7 4.67157 7.67157 4 8.5 4H15.5C16.3284 4 17 4.67157 17 5.5V12H8.5C7.67157 12 7 11.3284 7 10.5V5.5Z"/><path d="M17 12H25.5C26.3284 12 27 12.6716 27 13.5V18.5C27 19.3284 26.3284 20 25.5 20H17V12Z"/><path d="M7 21.5C7 20.6716 7.67157 20 8.5 20H17V26.5C17 27.3284 16.3284 28 15.5 28H8.5C7.67157 28 7 27.3284 7 26.5V21.5Z"/></svg>
+        Replit
+      </a>
+      <a href="https://stackoverflow.com/users/16954055/hermanboxcar" target="_blank" class="hero-link">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M50.2 57.5H11.5V40.9H5.8V63H55.6V40.9H50.2V57.5Z"/><path d="M41.7 1L37.3 4.3L53.8 26.4L58.2 23.1L41.7 1Z"/><path d="M31.6 9.9L28 14.1L49.3 31.8L52.8 27.5L31.6 9.9Z"/><path d="M44.6 46.4H17V51.9H44.6V46.4Z"/><path d="M48.4 33.1L23.5 21.3L21.1 26.4L46.1 38.1L48.4 33.1Z"/><path d="M45.7 39.6L18.7 33.8L17.4 39.3L44.6 45L45.7 39.6Z"/></svg>
+        Stack Overflow
+      </a>
+      <a href="https://devstory.fyi/lw" target="_blank" class="hero-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        Devstory
+      </a>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-accent">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-eyebrow">Background</p>
+    <h2 class="section-title">About me</h2>
+    <p class="section-desc">I'm a student developer with a passion for building things on the web. My work spans front-end interfaces, back-end services, and everything in between. I also volunteer with RichCode, a nonprofit bringing CS education to young students across Orange County.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <p class="about-card-label">Location</p>
+        <p class="about-card-value">Orange County, California</p>
+      </div>
+      <div class="about-card">
+        <p class="about-card-label">Focus</p>
+        <p class="about-card-value">Full-stack JavaScript</p>
+      </div>
+      <div class="about-card">
+        <p class="about-card-label">Interests</p>
+        <p class="about-card-value">Open-source tools, games, web services</p>
+      </div>
+      <div class="about-card">
+        <p class="about-card-label">Community</p>
+        <p class="about-card-value">RichCode — CS education for youth</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-eyebrow">Technical</p>
+    <h2 class="section-title">Skills</h2>
+    <p class="section-desc">Languages, frameworks, and tools I work with regularly.</p>
+    <div class="skills-grid">
+      <div class="skill-item"><span class="skill-name">JavaScript</span><span class="skill-badge">Advanced</span></div>
+      <div class="skill-item"><span class="skill-name">HTML / CSS</span><span class="skill-badge">Advanced</span></div>
+      <div class="skill-item"><span class="skill-name">Node.js</span><span class="skill-badge">Proficient</span></div>
+      <div class="skill-item"><span class="skill-name">Express.js</span><span class="skill-badge">Proficient</span></div>
+      <div class="skill-item"><span class="skill-name">React.js</span><span class="skill-badge">Familiar</span></div>
+      <div class="skill-item"><span class="skill-name">Git / GitHub</span><span class="skill-badge">Proficient</span></div>
+      <div class="skill-item"><span class="skill-name">IT / Helpdesk</span><span class="skill-badge">Experienced</span></div>
+      <div class="skill-item"><span class="skill-name">Robotics</span><span class="skill-badge">Active</span></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-eyebrow">History</p>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-desc">Places I've contributed and things I've been part of.</p>
+    <div class="exp-list">
+      <div class="exp-item">
+        <span class="exp-date">2022 – Present</span>
+        <div>
+          <p class="exp-role">Volunteer Instructor</p>
+          <p class="exp-org">RichCode · Nonprofit</p>
+          <p class="exp-desc">Teaching computer science and STEM fundamentals to elementary and middle school students in Orange County.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <span class="exp-date">2021 – Present</span>
+        <div>
+          <p class="exp-role">Independent Developer</p>
+          <p class="exp-org">Ambersys · Personal Projects</p>
+          <p class="exp-desc">Building and maintaining a suite of open-source web tools, services, and games under the Ambersys umbrella.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <span class="exp-date">2020 – Present</span>
+        <div>
+          <p class="exp-role">Tech Helpdesk & IT Support</p>
+          <p class="exp-org">Various · Freelance</p>
+          <p class="exp-desc">Providing technical support, troubleshooting, and IT assistance across personal and school environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-eyebrow">Work</p>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-desc">Open-source tools and experiments I've shipped.</p>
+    <div class="projects-grid">
+      <a href="https://octoclient.ambersys.app" target="_blank" class="project-card">
+        <p class="project-tag">PRODUCTIVITY</p>
+        <p class="project-title">Octoclient</p>
+        <p class="project-desc">A bookmarklet toolkit for everyday browser tasks — all in one place.</p>
+        <p class="project-url">octoclient.ambersys.app ↗</p>
+      </a>
+      <a href="https://jsonify.ambersys.app" target="_blank" class="project-card">
+        <p class="project-tag">DEVELOPER TOOL</p>
+        <p class="project-title">Jsonify</p>
+        <p class="project-desc">Work with JSON data without complications — clean, fast, in the browser.</p>
+        <p class="project-url">jsonify.ambersys.app ↗</p>
+      </a>
+      <a href="https://clipit.ambersys.app" target="_blank" class="project-card">
+        <p class="project-tag">MEDIA</p>
+        <p class="project-title">Clipit</p>
+        <p class="project-desc">Watch YouTube videos distraction-free — no ads, no sidebar noise.</p>
+        <p class="project-url">clipit.ambersys.app ↗</p>
+      </a>
+      <a href="https://froggle.ambersys.app" target="_blank" class="project-card">
+        <p class="project-tag">GAME</p>
+        <p class="project-title">Froggle</p>
+        <p class="project-desc">Play Wordle as many times as you want — unlimited daily puzzles.</p>
+        <p class="project-url">froggle.ambersys.app ↗</p>
+      </a>
+      <a href="https://url.ambersys.app" target="_blank" class="project-card">
+        <p class="project-tag">UTILITY</p>
+        <p class="project-title">AmberURL</p>
+        <p class="project-desc">A simple, self-hostable short URL registry for custom link shortening.</p>
+        <p class="project-url">url.ambersys.app ↗</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ROBOTICS -->
+  <section id="robotics">
+    <p class="section-eyebrow">Extracurricular</p>
+    <h2 class="section-title">Robotics</h2>
+    <p class="section-desc">Competing in robotics has sharpened my real-time debugging, systems thinking, and ability to work under pressure.</p>
+    <div class="robotics-inner">
+      <div class="robotics-stats">
+        <div class="stat-card">
+          <p class="stat-number">—</p>
+          <p class="stat-label">Seasons competed</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number">—</p>
+          <p class="stat-label">Awards earned</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number">—</p>
+          <p class="stat-label">Team size</p>
+        </div>
+      </div>
+      <p class="robotics-desc">Primary role in software — writing autonomous routines, sensor integration, and driver control code. Competition experience translates directly into how I approach complex engineering problems: iterate fast, test often, and communicate clearly with the team.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-eyebrow">Reach out</p>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-desc">Open to collaboration, questions, or just saying hi.</p>
+    <div class="contact-grid">
+      <a href="https://github.com/hermanboxcar5" target="_blank" class="contact-card">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <div>
+          <p class="contact-name">hermanboxcar5</p>
+          <p class="contact-label">GitHub</p>
+        </div>
+      </a>
+      <a href="https://replit.com/@hermanboxcar5" target="_blank" class="contact-card">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.5C7 4.67157 7.67157 4 8.5 4H15.5C16.3284 4 17 4.67157 17 5.5V12H8.5C7.67157 12 7 11.3284 7 10.5V5.5Z"/><path d="M17 12H25.5C26.3284 12 27 12.6716 27 13.5V18.5C27 19.3284 26.3284 20 25.5 20H17V12Z"/><path d="M7 21.5C7 20.6716 7.67157 20 8.5 20H17V26.5C17 27.3284 16.3284 28 15.5 28H8.5C7.67157 28 7 27.3284 7 26.5V21.5Z"/></svg>
+        <div>
+          <p class="contact-name">hermanboxcar5</p>
+          <p class="contact-label">Replit</p>
+        </div>
+      </a>
+      <a href="https://stackoverflow.com/users/16954055/hermanboxcar" target="_blank" class="contact-card">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M50.2 57.5H11.5V40.9H5.8V63H55.6V40.9H50.2V57.5Z"/><path d="M41.7 1L37.3 4.3L53.8 26.4L58.2 23.1L41.7 1Z"/><path d="M31.6 9.9L28 14.1L49.3 31.8L52.8 27.5L31.6 9.9Z"/><path d="M44.6 46.4H17V51.9H44.6V46.4Z"/><path d="M48.4 33.1L23.5 21.3L21.1 26.4L46.1 38.1L48.4 33.1Z"/><path d="M45.7 39.6L18.7 33.8L17.4 39.3L44.6 45L45.7 39.6Z"/></svg>
+        <div>
+          <p class="contact-name">hermanboxcar</p>
+          <p class="contact-label">Stack Overflow</p>
+        </div>
+      </a>
+      <a href="https://devstory.fyi/lw" target="_blank" class="contact-card">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        <div>
+          <p class="contact-name">devstory.fyi/lw</p>
+          <p class="contact-label">Devstory</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Lucas Wang · Built with HTML, CSS & JS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
